@@ -1,131 +1,260 @@
-# worklog
+# WORKLOG – ĐỒ ÁN XỬ LÝ ẢNH SỐ
 
-# SkyGo — Phân công công việc
+**Đề tài 11:** Ứng dụng nhận dạng tiền tệ Việt Nam qua ảnh  
+**Nhóm:** Huy – Quân  
+**Repository:** [Tien_Te_Viet_Nam](https://github.com/thanhhuylongtoan1597-ai/Tien_Te_Viet_Nam)  
+**Phiên bản:** 2.0 – Kế hoạch phân công  
+**Hạn nộp:** Chưa thống nhất
 
-## 1. Phạm vi và cách triển khai
+## 1. Mục tiêu và phạm vi
 
-- Website bán vé của **một hãng hàng không**, sử dụng thiết kế 11 bảng đã thống nhất.
-- Chức năng khách hàng: đăng ký/đăng nhập, cập nhật hồ sơ, tìm chuyến, đặt vé nhiều hành khách, thanh toán mô phỏng, tra cứu PNR, xem lịch sử, check-in/chọn ghế và xem thẻ lên máy bay.
-- Chức năng quản trị: quản lý chuyến bay, trạng thái chuyến, đơn đặt vé, khách hàng và thống kê bán vé.
+- Nhận dạng mệnh giá từ ảnh một tờ tiền Việt Nam; hiển thị ảnh gốc, ảnh trung gian, nhãn và độ tin cậy dự đoán.
+- Dự kiến 6 lớp polymer: 10.000, 20.000, 50.000, 100.000, 200.000 và 500.000 đồng. Chốt sau khảo sát dataset.
+- Công nghệ dự kiến: Python, OpenCV, NumPy, PyTorch, scikit-learn, Streamlit.
+- Pipeline: đọc ảnh → chuẩn hóa → tăng cường/tách vùng nếu phù hợp → CNN → dự đoán → hiển thị.
+- Không mở rộng sang nhận diện tiền giả hoặc nhiều tờ tiền trong phạm vi cơ bản.
 
-- Công nghệ dự kiến: Java + Spring Boot, SQL Server. Nhóm phải chốt cách làm giao diện và kết nối với backend ; Thymeleaf + HTML/CSS/Bootstrap trong cùng dự án.
-- Backend gọi SP có tham số để đọc/ghi dữ liệu nghiệp vụ; truy vấn bảng nằm trong SQL Server. SP có thể sử dụng function và view khi phù hợp.
-- Phân công theo công nghệ, nhưng ghép lần lượt từng chức năng: tìm chuyến → đặt vé/thanh toán → tra cứu/check-in → quản trị/thống kê.
+## 2. Phân công và tiến độ
 
-## 2. Thành viên
+Mỗi người có 8 task chính; mỗi task có mức công sức tương đối từ 1–5 (không phải điểm của thầy). Tổng dự kiến mỗi người 30 đơn vị. Mức công sức sẽ được rà lại sau khi khảo sát dataset và chạy thử. Người còn lại review mọi task. Tất cả task dưới đây chưa có minh chứng nghiệm thu.
 
-| Thành viên | Trách nhiệm chính | Trách nhiệm phối hợp |
-| --- | --- | --- |
-| Nhật | Java/backend và ghép ứng dụng | Thống nhất cách gọi SP với người 2; nối giao diện với người 3 |
-| Quân | SQL Server, thiết kế dữ liệu và nghiệp vụ CSDL | Giao bài SQL nhỏ cho người 4; kiểm tra và ghép các script; cung cấp mô tả SP cho người 1 |
-| Huy | Frontend khách hàng và quản trị | Thống nhất dữ liệu gửi/nhận với người 1; hỗ trợ kiểm thử giao diện |
-| Nhựt Quân | Báo cáo, format, kiểm thử và hỗ trợ SQL | Viết các bài SQL được giao; gửi script và minh chứng để Quân kiểm tra |
+| ID | Người làm | Nhiệm vụ | Độ khó | Công sức | Trạng thái | PR / minh chứng |
+|---|---|---|---|---:|---|---|
+| H01 | Huy | Khảo sát, thu thập, gán nhãn, thống kê dataset | Trung bình | 3 | Chưa hoàn thành | — |
+| Q01 | Quân | Làm sạch, chia dữ liệu, kiểm tra rò rỉ và augmentation | Trung bình | 3 | Chưa hoàn thành | — |
+| H02 | Huy | Resize, chuẩn hóa, Gaussian, Median, cân bằng histogram | Khó | 5 | Chưa hoàn thành | — |
+| Q02 | Quân | Canny, Otsu, morphology, tách vùng tiền | Khó | 5 | Chưa hoàn thành | — |
+| H03 | Huy | CNN-A cơ sở và quy trình huấn luyện dùng chung | Khó | 5 | Chưa hoàn thành | — |
+| Q03 | Quân | CNN-B cải tiến và tích hợp vào quy trình huấn luyện | Khó | 5 | Chưa hoàn thành | — |
+| H04 | Huy | Thực nghiệm so sánh tiền xử lý và phân tích lỗi | Khó | 4 | Chưa hoàn thành | — |
+| Q04 | Quân | Thực nghiệm so sánh kiến trúc và tổng hợp metrics | Khó | 4 | Chưa hoàn thành | — |
+| H05 | Huy | Đánh giá độ bền với ánh sáng và nhiễu | Trung bình | 3 | Chưa hoàn thành | — |
+| Q05 | Quân | Đánh giá độ bền với góc xoay và độ mờ | Trung bình | 3 | Chưa hoàn thành | — |
+| H06 | Huy | Giao diện Streamlit và hiển thị ảnh trung gian | Trung bình | 3 | Chưa hoàn thành | — |
+| Q06 | Quân | Module inference, tích hợp checkpoint và kiểm thử demo | Trung bình | 3 | Chưa hoàn thành | — |
+| H07 | Huy | Viết báo cáo phần Huy, hình/bảng và chú thích | Trung bình | 4 | Chưa hoàn thành | — |
+| Q07 | Quân | Viết báo cáo phần Quân, tài liệu IEEE và thuật toán | Trung bình | 4 | Chưa hoàn thành | — |
+| H08 | Huy | Review, kiểm thử tích hợp, chuẩn bị vấn đáp | Trung bình | 3 | Chưa hoàn thành | — |
+| Q08 | Quân | Review, kiểm thử tái lập, chuẩn bị vấn đáp | Trung bình | 3 | Chưa hoàn thành | — |
 
-## 3. Danh sách nhiệm vụ
+**Tiến độ:** Huy 0/8; Quân 0/8; tổng 0/16. Cập nhật thủ công sau khi nghiệm thu.
 
-### Xuân Nhật — Java/backend
+## 3. Chi tiết nhiệm vụ và sản phẩm bàn giao
 
-| Mã | Công việc | Kết quả cần đạt | Trạng thái |
-| --- | --- | --- | --- |
-| BE-01 | Tạo khung dự án, cấu hình mẫu và kết nối SQL Server | Thành viên khác có thể chạy theo README; có chức năng thử gọi SP | Chưa làm |
-| BE-02 | Đăng ký, đăng nhập, phiên đăng nhập và phân quyền | Mật khẩu được băm bằng thư viện ở backend; chặn khách truy cập chức năng admin | Chưa làm |
-| BE-03 | Hồ sơ khách hàng và tìm chuyến | Gọi đúng SP, trả dữ liệu và lỗi để frontend hiển thị | Chưa làm |
-| BE-04 | Đặt vé, thanh toán mô phỏng, PNR và lịch sử | Nhận thông tin hành khách, gọi SP, trả mã đơn/PNR và trạng thái xử lý | Chưa làm |
-| BE-05 | Check-in và thẻ lên máy bay | Gọi SP, kiểm tra quyền truy cập đặt chỗ, trả ghế và thông tin thẻ | Chưa làm |
-| BE-06 | Quản trị và thống kê | Nối chức năng quản lý chuyến, trạng thái, đơn, khách hàng và báo cáo bán vé | Chưa làm |
-| BE-07 | Ghép bản cuối, hướng dẫn chạy | Chạy được luồng demo từ đầu trên máy thành viên khác | Chưa làm |
+### H01 – Dataset (Huy)
+- [ ] Khảo sát nguồn dữ liệu thật, quyền sử dụng, số lớp, định dạng, kích thước, kênh màu, điều kiện chụp; ghi quy trình tự thu thập nếu có.
+- [ ] Gán nhãn, thống kê phân bố lớp, ảnh mẫu, hạn chế dữ liệu (mất cân bằng, nền, ánh sáng, mặt trước/sau).
+- Bàn giao: `data/manifest.csv`, `data/class_names.json`, mô tả nguồn và ảnh mẫu; Quân xác nhận nhãn và số lớp.
 
-### Quân - SQL
+### Q01 – Chuẩn bị dataset (Quân)
+- [ ] Kiểm tra ảnh lỗi, nhãn sai, ảnh trùng; chia train/validation/test dự kiến 70/15/15 theo lớp và nhóm ảnh gốc; thống kê số lượng thực tế.
+- [ ] Augmentation chỉ trên train: xoay nhẹ, thay đổi sáng, nếu phù hợp; không biến đổi làm sai nhãn. Không để ảnh cùng nguồn chụp/ảnh tăng cường lọt sang tập khác.
+- Bàn giao: `data/split.csv`, script chia dữ liệu và augmentation, seed, thống kê, ảnh minh họa. Huy kiểm tra chéo.
 
-| Mã | Công việc | Kết quả cần đạt | Trạng thái |
-| --- | --- | --- | --- |
-| DB-01 | Chốt schema 11 bảng, khóa và ràng buộc | Có script tạo database mới; cung cấp cùng bộ script cho cả nhóm | Đã làm |
-| DB-02 | Dữ liệu mẫu và bảng mô tả cách gọi SP | Có dữ liệu đủ cho tìm chuyến/đặt vé; thống nhất tên, tham số, cột trả về với người 1 | Chưa làm |
-| DB-03 | SP tài khoản, hồ sơ, tìm chuyến | Có lệnh gọi thử; tìm đúng tuyến/ngày/hạng, trả cả giá và chỗ còn | Chưa làm |
-| DB-04 | SP tạo đơn và vé | Kiểm tra giá/chỗ ở CSDL, tạo đơn và các vé trong transaction; không để dữ liệu dở dang | Chưa làm |
-| DB-05 | SP xác nhận thanh toán | Cập nhật giao dịch, đơn và vé nhất quán; kiểm tra hạn đơn, số tiền, chống xác nhận thành công lặp | Chưa làm |
-| DB-06 | SP check-in, lấy ghế và thẻ lên máy bay | Kiểm tra vé, thời gian, chuyến/hạng của ghế; transaction và ràng buộc tránh trùng ghế | Chưa làm |
-| DB-07 | SP quản trị và thống kê | Quản lý chuyến/trạng thái, tra cứu đơn/khách hàng; thống kê doanh thu từ thanh toán thành công | Chưa làm |
-| DB-08 | Trigger, index và quyền SQL | Trigger phục vụ quy tắc nghiệp vụ phù hợp, xử lý được nhiều dòng; index cho truy vấn thực tế; minh chứng quyền thực thi SP | Chưa làm |
-| DB-09 | Kiểm tra bài SQL của người 4 và đóng gói script | Chạy lại từ database mới; các tên SP/function/view không trùng, thống nhất với Java | Chưa làm |
+### H02 – Tiền xử lý (Huy)
+- [ ] Đọc ảnh, BGR→RGB, resize giữ tỉ lệ bằng padding; chốt kích thước cùng Quân; normalize tensor đúng một lần.
+- [ ] Cài Gaussian, Median, cân bằng histogram trên kênh sáng để giữ màu; giải thích kernel và tham số, lưu ảnh trước/sau.
+- Bàn giao: `src/preprocessing/`, các biến thể xử lý, ảnh trung gian và mô tả thuật toán; không ép dùng bộ lọc làm mất đặc trưng.
 
-### Huy— Frontend
+### Q02 – Phân vùng (Quân)
+- [ ] Thử Canny hoặc Otsu; erosion, dilation, opening, closing để làm sạch mask; xác định vùng tờ tiền, crop nếu phù hợp.
+- [ ] Có phương án dùng ảnh gốc khi tách vùng thất bại; giải thích ngưỡng, kernel và giới hạn.
+- Bàn giao: `src/segmentation/`, ảnh biên/mask/crop, ví dụ thành công và thất bại; phối hợp Huy thống nhất đầu vào/ra.
 
-| Mã | Công việc | Kết quả cần đạt | Trạng thái |
-| --- | --- | --- | --- |
-| FE-01 | Bố cục chung, trang chủ, đăng ký/đăng nhập | Có menu, thông báo lỗi/thành công, cấu trúc dùng chung để ghép màn hình | Chưa làm |
-| FE-02 | Tìm và chọn chuyến bay | Hiển thị dữ liệu thật từ backend; có trường hợp không tìm thấy chuyến | Chưa làm |
-| FE-03 | Hành khách, thanh toán, hoàn tất | Nhập nhiều hành khách, hiển thị tiền do server xác định, kết quả thanh toán và PNR | Chưa làm |
-| FE-04 | Hồ sơ, PNR và lịch sử đặt vé | Hiển thị danh sách/chi tiết và trạng thái; xử lý trường hợp dữ liệu rỗng hoặc xác minh sai | Chưa làm |
-| FE-05 | Check-in, chọn ghế và thẻ lên máy bay | Chọn ghế khả dụng; hiển thị lý do không thể check-in và kết quả làm thủ tục | Chưa làm |
-| FE-06 | Giao diện quản trị và thống kê | Các màn hình admin gọi được backend, có dữ liệu thực tế | Chưa làm |
-| FE-07 | Rà bố cục và lỗi hiển thị | Màn hình thống nhất, chữ/nút rõ, trạng thái chờ và lỗi được hiển thị | Chưa làm |
+### H03 – CNN-A và training (Huy)
+- [ ] Xây dựng CNN cơ sở Conv–ReLU–Pool, lớp phân loại K lớp; sơ đồ, kích thước tensor, số tham số.
+- [ ] Viết quy trình train/validation dùng chung cho hai model, cấu hình epoch, batch size, optimizer, learning rate, seed; lưu checkpoint tốt nhất theo validation và log loss/accuracy.
+- Bàn giao: `src/models/baseline.py`, `src/training/`, config, checkpoint và log; kiểm tra một batch và train thực tế.
 
-### Nhựt Quân — Báo cáo và SQL hỗ trợ
+### Q03 – CNN-B (Quân)
+- [ ] Xây dựng CNN cải tiến (thêm khối convolution, batch normalization hoặc dropout theo kết quả khảo sát); giải thích thay đổi và tham số.
+- [ ] Tích hợp training chung, kiểm tra shape, chạy huấn luyện và lưu checkpoint/log; không thay đổi split để làm đẹp kết quả.
+- Bàn giao: `src/models/improved.py`, sơ đồ, config, checkpoint, log; Huy chạy kiểm tra.
 
-| Mã | Công việc | Kết quả cần đạt | Trạng thái |
-| --- | --- | --- | --- |
-| DOC-01 | Sửa format, mở đầu, giới thiệu, mục tiêu/phạm vi | Bám mô hình một hãng; thống nhất mục lục, tiêu đề, bảng và chú thích hình theo mẫu môn học | Chưa làm |
-| DOC-02 | Đối chiếu thiết kế với sản phẩm | Use case, sequence, giao diện, sơ đồ logic/quan hệ và ràng buộc khớp bản triển khai | Chưa làm |
-| DOC-03 | Tổng hợp nội dung CSDL và minh chứng | Ghi cách dùng SP/function/view/trigger/transaction/index/quyền/backup theo phần thực sự làm | Chưa làm |
-| DOC-04 | Tổng hợp kiểm thử và danh sách lỗi | Ghi bước làm, kết quả mong đợi, kết quả thực tế; theo dõi lỗi đến khi được sửa | Chưa làm |
-| DOC-05 | Đóng gói báo cáo và chuẩn bị demo | Rà format cuối, ảnh rõ, phân công trình bày và dữ liệu demo | Chưa làm |
-| SQL-H01 | SP xem lịch sử đặt vé | Làm theo đề bài ở mục 4; Quân kiểm tra trước khi ghép | Chưa làm |
-| SQL-H02 | Function tính tổng tiền vé trong đơn | Làm sau SQL-H01; Quân kiểm tra kết quả và cách dùng trong SP | Chưa làm |
-| SQL-H03 | View chi tiết vé | Nhận khi hai bài trước và mốc báo cáo đã hoàn thành | Chưa làm |
-| SQL-H04 | Script full backup và phục hồi thử | Nhận khi tiến độ cho phép; Quân chịu trách nhiệm hoàn tất nếu người 4 bận báo cáo | Chưa làm |
+### H04 – Thực nghiệm tiền xử lý (Huy)
+- [ ] So sánh CNN-A cơ sở với Gaussian, Median, histogram và crop/mask nếu phù hợp; giữ các điều kiện khác cố định.
+- [ ] Ghi Accuracy, Precision, Recall, F1 (macro và theo lớp), confusion matrix, ảnh đúng/sai; giải thích ảnh hưởng của xử lý ảnh và chọn variant theo validation.
+- Bàn giao: script trong `experiments/`, bảng, biểu đồ và nhận xét trong `results/`.
 
-## 4. SQL của người thứ 4
+### Q04 – Thực nghiệm mô hình (Quân)
+- [ ] So sánh CNN-A và CNN-B trên cùng preprocessing, sau đó CNN-B với variant được chọn; tổng hợp bảng so sánh giữa mô hình và tiền xử lý.
+- [ ] Xây dựng module đánh giá dùng chung; lưu Accuracy, Precision, Recall, F1 macro/theo lớp, confusion matrix, thời gian suy luận, biểu đồ train/val loss và accuracy; phân tích lỗi.
+- Bàn giao: `src/evaluation/`, bảng và biểu đồ thực nghiệm, ảnh đúng/sai. Chỉ đánh giá test chính thức sau khi chốt cấu hình bằng validation.
 
-### SQL-H01 — SP xem lịch sử đặt vé
+### H05 – Robustness ánh sáng/nhiễu (Huy)
+- [ ] Tạo bộ kiểm tra thiếu sáng, thay đổi độ sáng, nhiễu ở mức cố định; lưu manifest và seed.
+- [ ] So sánh baseline và pipeline cuối, ghi chỉ số và phân tích lỗi; không dùng ảnh kiểm tra để train.
+- Bàn giao: ảnh mẫu, script, bảng kết quả theo điều kiện trong `results/`.
 
-- Tên: `usp_LayLichSuDatVe`.
-- Đầu vào: `@MaKhachHang`, kiểu dữ liệu khớp cột trong schema.
-- Trả các cột: `MaDonDatVe`, `MaPNR`, `NgayDat`, `TongTien`, `TrangThai`.
-- Chỉ trả đơn của khách được truyền vào; sắp xếp `NgayDat` giảm dần, dùng `MaDonDatVe` giảm dần để phân định khi trùng thời gian.
-- Khách không có đơn: trả danh sách rỗng, không tạo dòng giả.
-- Kiểm thử: khách có nhiều đơn; khách không có đơn; hai khách khác nhau không bị lẫn đơn.
-- Bàn giao: file tạo SP, lệnh `EXEC` thử, ảnh kết quả và giải thích ngắn.
-- Backend phải lấy mã khách hàng từ phiên đăng nhập, không tin mã tự gửi từ giao diện.
+### Q05 – Robustness góc xoay/độ mờ (Quân)
+- [ ] Tạo bộ kiểm tra xoay ảnh, làm mờ ở mức cố định; lưu manifest và seed.
+- [ ] So sánh baseline và pipeline cuối trên cùng ảnh, ghi chỉ số và phân tích lỗi.
+- Bàn giao: ảnh mẫu, script, bảng kết quả theo điều kiện trong `results/`.
 
-### SQL-H02 — Function tính tổng tiền vé
+### H06 – Giao diện (Huy)
+- [ ] Streamlit cho phép upload JPG/PNG, hiển thị ảnh gốc, ảnh trung gian, mệnh giá và score; thông báo lỗi ảnh hỏng.
+- [ ] Tích hợp hàm predict do Quân bàn giao; chạy thử với checkpoint thật.
+- Bàn giao: `app/app.py`, ảnh demo, hướng dẫn sử dụng.
 
-- Tên: `fn_TinhTongTienDon`.
-- Đầu vào: `@MaDonDatVe`.
-- Kết quả: một số tiền, kiểu dữ liệu phù hợp với `TongTien` trong schema.
-- Tính tổng giá đã chốt của các vé thuộc đơn (`GiaVeChot`); không dùng giá bán hiện tại của hạng vé.
-- Quy ước: không có vé thì trả `0`. Việc kiểm tra đơn tồn tại và hợp lệ do SP gọi hàm thực hiện.
-- Phạm vi hiện tại thanh toán toàn bộ đơn, chưa có hủy từng vé/hoàn tiền riêng; nếu nhóm bổ sung nghiệp vụ này phải chốt lại cách tính.
-- Kiểm thử: đơn một vé, đơn nhiều vé, đơn không có vé và mã đơn không tồn tại.
-- Bàn giao: file function, câu lệnh gọi thử và bảng đối chiếu tổng tiền.
+### Q06 – Inference (Quân)
+- [ ] Viết hàm predict dùng đúng preprocessing, kích thước, class mapping và checkpoint; trả nhãn, score, ảnh trung gian.
+- [ ] Kiểm tra ảnh hợp lệ, ảnh hỏng, thiếu sáng, nền phức tạp; cảnh báo khi score thấp nếu có ngưỡng đã kiểm chứng. Score không phải độ chính xác toàn bộ mô hình.
+- Bàn giao: `src/inference.py`, cấu hình và đường dẫn checkpoint, hướng dẫn tích hợp, kết quả kiểm thử.
 
-### SQL-H03 — View chi tiết vé
+### H07 – Báo cáo (Huy)
+- [ ] Viết phần được giao ở mục 7, giải thích thuật toán, tham số, kết quả thật và hạn chế; chuẩn hóa hình/bảng có số và chú thích.
+- Bàn giao: bản thảo, hình, bảng, pseudo-code và nguồn trích dẫn của phần mình.
 
-- Tên: `vw_ChiTietVe`.
-- Kết hợp vé, đơn, hành khách, hạng vé theo chuyến và chuyến bay.
-- Cột dự kiến: `MaVe`, `MaDonDatVe`, `MaPNR`, `MaHanhKhach`, `HoTenHanhKhach`, `MaChuyenBay`, `SoHieuChuyen`, `GioCatCanh`, `MaSanBayDi`, `MaSanBayDen`, `HangVe`, `GiaVeChot`, `TrangThaiVe`.
-- Mỗi vé xuất hiện đúng một dòng; khi nối hạng vé phải dùng cả mã chuyến và hạng vé.
-- View phục vụ SP lấy chi tiết; quyền xem dữ liệu được kiểm tra trong luồng backend/SP, không coi view là cơ chế phân quyền khách hàng.
-- Kiểm thử: đơn nhiều hành khách; một hành khách có vé ở nhiều chuyến; đối chiếu số dòng với số vé.
-- Bàn giao: file view, truy vấn thử và ảnh đối chiếu.
+### Q07 – Báo cáo (Quân)
+- [ ] Viết phần được giao ở mục 7, giải thích thuật toán, tham số, kết quả thật và hạn chế; tổng hợp trích dẫn IEEE, rà cấu trúc.
+- Bàn giao: bản thảo, hình, bảng, pseudo-code và nguồn trích dẫn của phần mình.
 
-### SQL-H04 — Full backup và phục hồi thử
+### H08 – Nghiệm thu (Huy)
+- [ ] Review task của Quân, kiểm tra pipeline từ ảnh đến kết quả, kiểm tra README và định dạng báo cáo; chuẩn bị vấn đáp phần mình.
+- Bàn giao: checklist, PR review và ghi chú vấn đáp.
 
-- Viết script full backup database SkyGo, kiểm tra file backup và phục hồi sang một database thử riêng.
-- Không ghi đè database đang dùng của nhóm; cấu hình đường dẫn phù hợp SQL Server trên máy thực hiện.
-- Đối chiếu số dòng đơn/vé và tổng tiền thanh toán thành công giữa bản gốc và bản phục hồi.
-- Bàn giao: script, ảnh kết quả, bảng đối chiếu, giải thích ngắn các bước.
-- Differential/log backup hoặc phục hồi theo thời điểm chỉ bổ sung khi rubric yêu cầu và Quân đã thống nhất cách làm.
+### Q08 – Nghiệm thu (Quân)
+- [ ] Review task của Huy, chạy lại từ môi trường sạch, kiểm tra dữ liệu/checkpoint/metrics và trích dẫn; chuẩn bị vấn đáp phần mình.
+- Bàn giao: checklist, PR review và ghi chú vấn đáp.
 
-## 5. Điều kiện hoàn thành
+## 4. Kiến thức trong slide áp dụng
 
-- [ ]  Các thành viên chạy được dự án và database theo hướng dẫn chung.
-- [ ]  Luồng tìm chuyến, đặt vé, thanh toán, PNR và check-in dùng dữ liệu thật trong SQL Server.
-- [ ]  Không tạo đơn/vé dở dang khi thao tác bị lỗi; không bán vượt chỗ hoặc check-in trùng ghế.
-- [ ]  Chặn thanh toán lặp, check-in vé chưa thanh toán, PNR/xác minh sai và xem đơn của khách khác.
-- [ ]  Chức năng quản trị có kiểm tra quyền ở backend.
-- [ ]  SP/function/view/trigger đã có lệnh gọi hoặc kịch bản chứng minh; có kiểm thử hợp lệ và không hợp lệ phù hợp.
-- [ ]  Script dữ liệu, index, quyền SQL và backup/restore có hướng dẫn và minh chứng.
-- [ ]  Báo cáo phản ánh chức năng thực sự đã triển khai, đủ ảnh và giải thích của người phụ trách.
+| Bài giảng | Huy | Quân |
+|---|---|---|
+| Lecture 01 – Introduction | Phân tích bài toán, pipeline | Phân tích đầu vào/ra, pipeline |
+| Lecture 02 – Digital Image Fundamentals | Pixel, RGB, kích thước | Kênh màu, lấy mẫu, biến đổi hình học |
+| Lecture 03 – Spatial Filtering | Histogram, Gaussian, Median | Giải thích lọc trước phát hiện biên |
+| Lecture 04 – Frequency Domain | Lọc thông thấp (tùy chọn) | So sánh tác động lọc (tùy chọn) |
+| Morphological Image Processing | Đánh giá ảnh sau hình thái | Co, giãn, mở, đóng |
+| Image Segmentation | Đánh giá chất lượng vùng tách | Canny, Otsu, phân vùng |
+| Giới thiệu OpenCV | Đọc ảnh, resize, lọc, chuyển màu | Mask, crop, biên, morphology |
 
-##
+CNN, PyTorch, Streamlit và các chỉ số đánh giá là kiến thức bổ sung; không coi là nội dung đã dạy trong slide. Không bắt buộc sử dụng tất cả kỹ thuật; lựa chọn dựa trên thực nghiệm.
+
+## 5. Đối chiếu phiếu chấm điểm
+
+| Tiêu chí | Điểm phiếu | Huy | Quân |
+|---|---:|---|---|
+| 1.1 Phân tích bài toán/pipeline | 20 | H01, H02 | Q01, Q02 |
+| 1.2 Tiền xử lý/tăng cường | 20 | H02 | Q01, Q02 |
+| 1.3 Kỹ thuật/mô hình chính | 30 | H03 | Q03 |
+| 1.4 Cải tiến | 20 | H04 | Q02, Q03 |
+| 1.5 Demo | 20 | H06 | Q06 |
+| 2.1 Dataset | 20 | H01 | Q01 |
+| 2.2 Thực nghiệm/metrics | 25 | H03, H04 | Q03, Q04 |
+| 2.3 Phân tích đúng/sai | 20 | H04, H05 | Q04, Q05 |
+| 2.4 So sánh baseline | 20 | H04 | Q04 |
+| 2.5 Độ bền vững/ablation | 25 | H05 | Q05 |
+| 3.1 Đủ nội dung | 25 | H07 | Q07 |
+| 3.2 Quá trình nghiên cứu | 20 | H07 | Q07 |
+| 3.3 Hình/bảng/thuật toán | 25 | H07 | Q07 |
+| 3.4 Trích dẫn | 20 | H07 | Q07 |
+| 3.5 Hình thức | 20 | H08 | Q08 |
+
+Cả hai có sản phẩm riêng trong từng nhóm tiêu chí. Phiếu có 330 điểm trọng số và giới hạn 40 điểm/sinh viên/mục; bảng này không phải phân điểm cá nhân. Hỏi thầy cách ghi đồng thực hiện và quy đổi cho nhóm hai người.
+
+## 6. Kế hoạch thực nghiệm
+
+| Mã | Cấu hình | Chủ trì | Trạng thái |
+|---|---|---|---|
+| E01 | CNN-A + resize/normalize | Huy | Chưa hoàn thành |
+| E02 | CNN-A + Gaussian hoặc Median (thử riêng) | Huy | Chưa hoàn thành |
+| E03 | CNN-A + cân bằng histogram | Huy | Chưa hoàn thành |
+| E04 | CNN-A + crop/mask nếu phù hợp | Huy, Quân hỗ trợ | Chưa hoàn thành |
+| E05 | CNN-B + preprocessing như E01 | Quân | Chưa hoàn thành |
+| E06 | CNN-B + variant tốt nhất trên validation | Quân | Chưa hoàn thành |
+| E07a | Baseline và pipeline cuối: ánh sáng/nhiễu | Huy | Chưa hoàn thành |
+| E07b | Baseline và pipeline cuối: xoay/mờ | Quân | Chưa hoàn thành |
+
+Dùng cùng split, seed, kích thước và ngân sách huấn luyện hợp lý; ghi rõ mọi khác biệt. Chọn cấu hình bằng validation; khóa phương án trước khi đánh giá test. Không bịa số liệu. Nếu E04 không phù hợp, ghi lý do và kết quả khảo sát thay vì ép sử dụng.
+
+## 7. Phân công báo cáo (dự kiến 48 trang, không tính phụ lục)
+
+| Phần bắt buộc | Huy (trang) | Quân (trang) |
+|---|---:|---:|
+| 1. Giới thiệu | 2 – mục tiêu, ứng dụng | 1 – phạm vi |
+| 2. Tổng quan lý thuyết | 4 – ảnh số, lọc, histogram | 4 – phân vùng, hình thái, CNN |
+| 3. Bài toán và dataset | 3 – nguồn, nhãn, thống kê | 3 – làm sạch, split, augmentation |
+| 4. Phương pháp/mô hình | 5 – tiền xử lý, CNN-A, training | 5 – tách vùng, CNN-B, inference |
+| 5. Thí nghiệm/kết quả/so sánh | 5 – tiền xử lý, ánh sáng/nhiễu | 6 – mô hình, xoay/mờ, tổng hợp |
+| 6. Demo ứng dụng | 3 – giao diện | 3 – tích hợp, kiểm thử |
+| 7. Kết luận/hướng phát triển | 1 | 1 |
+| 8. Tài liệu tham khảo IEEE | 1 | 1 |
+| **Tổng dự kiến** | **24** | **24** |
+
+Số trang là mục tiêu phân công, không phải yêu cầu riêng của thầy. Báo cáo cuối tối thiểu 40 trang, đủ 8 phần, đúng định dạng trường; hình/bảng có số và chú thích, có pseudo-code hoặc mô tả thuật toán, trích dẫn IEEE trong nội dung.
+
+## 8. Quy tắc làm việc chung
+
+1. Không commit trực tiếp vào `main` sau khi khởi tạo. Mỗi task tạo branch riêng từ main mới nhất, ví dụ `feature/h02-preprocessing`, `feature/q03-improved-model`.
+2. Trước khi làm: `git switch main`, `git pull origin main`, tạo branch task. Nếu còn thay đổi chưa commit thì xử lý trước khi chuyển nhánh.
+3. Commit rõ nghĩa, ví dụ `feat: add Gaussian preprocessing`; mỗi PR chỉ chứa thay đổi liên quan. Người còn lại review, chạy kiểm thử, đồng ý rồi mới merge.
+4. Không sửa module của người kia khi chưa trao đổi. Các file dùng chung (config, requirements, README, worklog) phải thống nhất trước khi thay đổi; tránh chỉnh đồng thời cùng dòng.
+5. Dùng chung phiên bản Python/thư viện, seed, class mapping, split, kích thước ảnh. Dataset gốc chỉ đọc; không đưa dataset lớn, weights lớn, cache, mật khẩu lên GitHub. Lưu dataset/checkpoint trên kho chung, ghi phiên bản và đường dẫn trong README.
+6. Giao diện dự kiến: `preprocess(image_rgb, variant)` trả ảnh RGB đã resize và ảnh trung gian; `predict(image_rgb)` trả nhãn, score, ảnh trung gian. Normalize tensor đúng một lần. Chốt giao diện trước khi code.
+7. Mỗi lần train ghi commit, phiên bản dữ liệu, tham số, log và checkpoint. Không dùng test để chọn mô hình hoặc tham số.
+8. Cập nhật trạng thái sau mỗi buổi: **Chưa hoàn thành → Đang làm → Chờ review → Hoàn thành**. Chỉ đánh dấu hoàn thành khi có sản phẩm, minh chứng và người còn lại nghiệm thu. Nếu bị vướng, ghi nguyên nhân và kế hoạch xử lý.
+9. Nếu một task vượt công sức dự kiến, hai người thống nhất chuyển bớt việc tương đương, cập nhật worklog; không tự ý bỏ tiêu chí bắt buộc.
+10. Cả hai phải hiểu pipeline chung, giải thích được phần code mình làm, kiểm tra chéo trước khi nộp.
+
+## 9. Cấu trúc repository
+
+```text
+Tien_Te_Viet_Nam/
+├── data/                 # Dataset local, manifest và split
+├── src/
+│   ├── preprocessing/    # Huy
+│   ├── segmentation/     # Quân
+│   ├── models/           # Huy: baseline; Quân: improved
+│   ├── training/         # Huy chủ trì, Quân tích hợp
+│   ├── evaluation/       # Quân chủ trì, Huy sử dụng
+│   └── inference.py      # Quân
+├── app/                  # Huy chủ trì
+├── experiments/          # Cả hai
+├── results/              # Cả hai
+├── tests/                # Cả hai
+├── docs/
+│   └── WORKLOG.md
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+Lưu ý: `.gitignore` hiện dự kiến bỏ qua `data/*`. Nếu muốn commit manifest/split/nhãn nhỏ, thêm ngoại lệ `!data/manifest.csv`, `!data/split.csv`, `!data/class_names.json` sau dòng đó; không commit ảnh dataset lớn.
+
+## 10. Mốc bàn giao
+
+| Mốc | Huy | Quân | Điều kiện nghiệm thu | Trạng thái |
+|---|---|---|---|---|
+| M1 | H01 | Q01 | Chốt dataset, nhãn, split, cấu hình | Chưa hoàn thành |
+| M2 | H02, H03 | Q02, Q03 | Module xử lý và hai model chạy được, có log | Chưa hoàn thành |
+| M3 | H04, H05 | Q04, Q05 | Kết quả so sánh và robustness thật | Chưa hoàn thành |
+| M4 | H06 | Q06 | Demo chạy toàn pipeline với checkpoint thật | Chưa hoàn thành |
+| M5 | H07, H08 | Q07, Q08 | Báo cáo, source, README, nghiệm thu | Chưa hoàn thành |
+
+H03 bàn giao training chung sớm để Q03 tích hợp; Q02 bàn giao variant tách vùng trước H04; Q06 bàn giao predict trước H06 tích hợp cuối. Hai người có thể phát triển song song bằng giao diện đã thống nhất.
+
+## 11. Nhật ký bàn giao (thêm dòng khi thực hiện)
+
+| Ngày | Task | Người bàn giao | File/PR/commit | Cách chạy và kết quả | Người review | Trạng thái |
+|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | Chưa hoàn thành |
+
+## 12. Checklist trước khi nộp
+
+- [ ] Dataset thật, nguồn, nhãn, kích thước, định dạng, ảnh mẫu, thống kê lớp và split.
+- [ ] Pipeline, mô hình, tham số, ảnh trước/sau và giải thích lựa chọn kỹ thuật.
+- [ ] Baseline, cải tiến, so sánh preprocessing/mô hình, loss/accuracy, metrics, confusion matrix, ảnh đúng/sai, hạn chế và robustness.
+- [ ] Demo upload ảnh, hiển thị ảnh trung gian, nhãn và score; README chạy được.
+- [ ] Báo cáo tối thiểu 40 trang không tính phụ lục, đủ 8 phần, hình/bảng, pseudo-code, IEEE.
+- [ ] Kiểm tra đủ 15 tiêu chí phiếu điểm; xác nhận cách ghi đóng góp với thầy.
+- [ ] Hai thành viên review, cập nhật worklog và chuẩn bị vấn đáp.
+
+## 13. Căn cứ lập kế hoạch
+
+- Danh sách đề tài môn Xử lý ảnh số, đề tài 11, trang 3.
+- `YeuCau_DoAn_XuLyAnh.pdf`, trang 1–3.
+- Phiếu chấm điểm đồ án, 15 tiêu chí.
+- Bảy slide bài giảng của môn và Worklog Word phiên bản 1.0.
+
+**Xác nhận phân công:** Huy – Chưa xác nhận; Quân – Chưa xác nhận.
