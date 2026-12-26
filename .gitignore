@@ -1,0 +1,17 @@
+﻿__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.vscode/
+.ipynb_checkpoints/
+
+data/*
+!data/.gitkeep
+
+*.pth
+*.pt
+*.ckpt
+*.h5
+
+~$*.docx
