@@ -1,10 +1,13 @@
 {
   "raw_dir": "data\\raw",
-  "total_files": 9951,
-  "valid_files": 9951,
+  "total_files": 15345,
+  "valid_files": 15345,
   "invalid_files_count": 0,
   "invalid_files": [],
   "class_distribution": {
+    "1000": 2251,
+    "2000": 1799,
+    "5000": 1344,
     "10000": 1714,
     "20000": 1493,
     "50000": 1386,

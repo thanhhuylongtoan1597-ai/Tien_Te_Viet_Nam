@@ -19,7 +19,7 @@
 - Đánh giá, so sánh mô hình và các phương pháp tiền xử lý.
 - Xây dựng ứng dụng demo bằng Streamlit.
 
-Các mệnh giá polymer dự kiến: **10.000, 20.000, 50.000, 100.000, 200.000 và 500.000 đồng**. Số lớp chính thức sẽ được chốt sau khi khảo sát dataset. Phạm vi cơ bản là một tờ tiền trong mỗi ảnh, không bao gồm nhận diện tiền giả.
+Các mệnh giá chính thức đã chốt sau khi khảo sát dataset (**9 lớp**, bỏ lớp `cccd`): **1.000, 2.000, 5.000, 10.000, 20.000, 50.000, 100.000, 200.000 và 500.000 đồng** (`15.345` ảnh `.jpg` RGB). Phạm vi cơ bản là một tờ tiền trong mỗi ảnh, không bao gồm nhận diện tiền giả.
 
 ## 3. Thành viên và phân công
 

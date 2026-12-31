@@ -46,21 +46,24 @@ Sau đó thêm viền đệm (padding) đều hai phía để đưa về kích t
 
 ## 3. Bài toán và Dataset (Phần Huy: Nguồn, Nhãn, Thống kê)
 
-- **Nguồn dữ liệu:** Lọc 6 mệnh giá polymer từ bộ dữ liệu công khai Kaggle *Vietnam Money CCCD Classification Dataset* (`archive.zip`, bỏ các lớp không thuộc phạm vi: `1000`, `2000`, `5000`, `cccd`).
-- **Định dạng & kích thước:** Toàn bộ `9.951/9.951` ảnh đều hợp lệ, định dạng `.jpg`, 3 kênh màu (RGB), độ phân giải `512–640 × 512–640` pixel.
+- **Nguồn dữ liệu:** Lấy đủ 9 mệnh giá tiền tệ Việt Nam (`1.000` → `500.000` VNĐ) từ bộ dữ liệu công khai Kaggle *Vietnam Money CCCD Classification Dataset* (`archive.zip`, loại bỏ lớp không thuộc phạm vi là `cccd`).
+- **Định dạng & kích thước:** Toàn bộ `15.345/15.345` ảnh đều hợp lệ, định dạng `.jpg`, 3 kênh màu (RGB), độ phân giải `512–640 × 512–640` pixel.
 - **Quy trình lập manifest (`H01`):** Quét ảnh hợp lệ bằng `experiments/prepare_manifest.py`, kiểm tra file hỏng, gán `class_id` và `group_id` để phục vụ chia tập không rò rỉ dữ liệu ở bước `Q01`. Kết quả lưu tại `data/manifest.csv` và `results/dataset_stats_h01.json`.
 
 | Mệnh giá (VNĐ) | `class_id` | Số ảnh hợp lệ | Tỉ lệ (%) |
 |---|---:|---:|---:|
-| 10.000 | 0 | 1.714 | 17,22% |
-| 20.000 | 1 | 1.493 | 15,00% |
-| 50.000 | 2 | 1.386 | 13,93% |
-| 100.000 | 3 | 1.563 | 15,71% |
-| 200.000 | 4 | 2.157 | 21,68% |
-| 500.000 | 5 | 1.638 | 16,46% |
-| **Tổng cộng** | — | **9.951** | **100,00%** |
+| 1.000 | 0 | 2.251 | 14,67% |
+| 2.000 | 1 | 1.799 | 11,72% |
+| 5.000 | 2 | 1.344 | 8,76% |
+| 10.000 | 3 | 1.714 | 11,17% |
+| 20.000 | 4 | 1.493 | 9,73% |
+| 50.000 | 5 | 1.386 | 9,03% |
+| 100.000 | 6 | 1.563 | 10,19% |
+| 200.000 | 7 | 2.157 | 14,06% |
+| 500.000 | 8 | 1.638 | 10,67% |
+| **Tổng cộng** | — | **15.345** | **100,00%** |
 
-- **Nhận xét dữ liệu:** Phân bố 6 lớp tương đối cân bằng (lớp ít nhất `50.000` có 1.386 ảnh, lớp nhiều nhất `200.000` có 2.157 ảnh, tỉ lệ max/min ≈ 1,56). Ảnh minh họa trước/sau cho 6 mệnh giá đã được xuất tại `results/h02_preprocessing_samples/`.
+- **Nhận xét dữ liệu:** Phân bố 9 lớp tương đối cân bằng (lớp ít nhất `5.000` có 1.344 ảnh, lớp nhiều nhất `1.000` có 2.251 ảnh, tỉ lệ max/min ≈ 1,67). Ảnh minh họa trước/sau cho cả 9 mệnh giá đã được xuất tại `results/h02_preprocessing_samples/`.
 
 ---
 
@@ -84,7 +87,7 @@ Mô hình `CNNBaseline` gồm 3 khối tích chập trích xuất đặc trưng 
 | Block 2 | `Conv2d(32→64, k=3, p=1)` + `ReLU` + `MaxPool2d(2)` | `(B, 64, 56, 56)` |
 | Block 3 | `Conv2d(64→128, k=3, p=1)` + `ReLU` + `MaxPool2d(2)` | `(B, 128, 28, 28)` |
 | Global Pool | `AdaptiveAvgPool2d((1, 1))` + `Flatten` | `(B, 128)` |
-| Classifier | `Linear(128→64)` + `ReLU` + `Linear(64→6)` | `(B, 6)` |
+| Classifier | `Linear(128→64)` + `ReLU` + `Linear(64→9)` | `(B, 9)` |
 
 ### 4.3. Quy trình huấn luyện dùng chung (`src/training/trainer.py`)
 - Cố định seed (`seed = 42`) cho `random`, `numpy`, `torch` để đảm bảo khả năng tái lập.

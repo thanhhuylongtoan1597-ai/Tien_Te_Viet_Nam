@@ -19,12 +19,12 @@ class TestH03BaselineAndTraining(unittest.TestCase):
         from src.models import CNNBaseline, count_parameters
         from src.training import TrainConfig, train_model
 
-        model = CNNBaseline(num_classes=6)
+        model = CNNBaseline(num_classes=9)
         self.assertGreater(count_parameters(model), 0)
 
         x = torch.randn(2, 3, 224, 224)
         logits = model(x)
-        self.assertEqual(logits.shape, (2, 6))
+        self.assertEqual(logits.shape, (2, 9))
 
         ds = TensorDataset(torch.randn(4, 3, 224, 224), torch.tensor([0, 1, 2, 3]))
         loader = DataLoader(ds, batch_size=2)

@@ -15,8 +15,11 @@ CHECKPOINTS_DIR = RESULTS_DIR / "checkpoints"
 DEFAULT_SEED = 42
 DEFAULT_IMAGE_SIZE = (224, 224)  # (height, width) - thống nhất giữa Huy và Quân
 
-# 6 mệnh giá polymer dự kiến (đồng)
+# 9 mệnh giá tiền tệ Việt Nam (đồng): 3 mệnh giá giấy + 6 mệnh giá polymer
 DEFAULT_CLASS_NAMES = [
+    "1000",
+    "2000",
+    "5000",
     "10000",
     "20000",
     "50000",

@@ -14,7 +14,7 @@ def count_parameters(model: nn.Module) -> int:
 class CNNBaseline(nn.Module):
     """Mạng CNN-A cơ sở gồm 3 khối Conv-ReLU-MaxPool và đầu phân loại tuyến tính."""
 
-    def __init__(self, num_classes: int = 6, in_channels: int = 3) -> None:
+    def __init__(self, num_classes: int = 9, in_channels: int = 3) -> None:
         super().__init__()
         if num_classes <= 0:
             raise ValueError(f"num_classes phải > 0, nhận được {num_classes}")
