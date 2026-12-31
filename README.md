@@ -28,7 +28,7 @@ Các mệnh giá polymer dự kiến: **10.000, 20.000, 50.000, 100.000, 200.000
 | Huy | Khảo sát dataset, tiền xử lý, CNN-A và training chung, thực nghiệm tiền xử lý, kiểm thử ánh sáng/nhiễu, giao diện Streamlit |
 | Quân | Làm sạch và chia dataset, phân vùng, CNN-B, đánh giá mô hình, kiểm thử xoay/mờ, inference và tích hợp mô hình |
 
-Cả hai cùng viết báo cáo, kiểm thử và review công việc của nhau. Chi tiết 16 nhiệm vụ, tiến độ, bàn giao và quy tắc phối hợp được quản lý tại [WORKLOG.md](docs/WORKLOG.md).
+Cả hai cùng viết báo cáo, kiểm thử và review công việc của nhau. Chi tiết 16 nhiệm vụ, tiến độ, bàn giao và quy tắc phối hợp được quản lý tại [WORKLOG.md](WORKLOG.md).
 
 ## 4. Công nghệ dự kiến
 
@@ -78,8 +78,7 @@ CNN và các công cụ học sâu là kiến thức bổ sung. Không bắt bu�
 Tien_Te_Viet_Nam/
 ├── app/                  # Giao diện ứng dụng
 ├── data/                 # Dataset local và thông tin dữ liệu
-├── docs/
-│   └── WORKLOG.md        # Phân công và tiến độ
+├── docs/                 # Tài liệu và bản thảo báo cáo
 ├── experiments/          # Các chương trình thực nghiệm
 ├── results/              # Bảng, biểu đồ và ảnh kết quả
 ├── src/
@@ -91,6 +90,7 @@ Tien_Te_Viet_Nam/
 ├── tests/                # Kiểm thử
 ├── .gitignore
 ├── README.md
+├── WORKLOG.md            # Phân công và tiến độ
 └── requirements.txt
 ```
 
@@ -146,7 +146,7 @@ Sau khi hoàn thành, commit, push và tạo Pull Request để thành viên cò
 - [ ] M4 – Tích hợp ứng dụng demo
 - [ ] M5 – Hoàn thiện báo cáo và nghiệm thu
 
-Theo dõi chi tiết tại [Worklog của nhóm](docs/WORKLOG.md).
+Theo dõi chi tiết tại [Worklog của nhóm](WORKLOG.md).
 
 ## 12. Tài liệu và báo cáo
 

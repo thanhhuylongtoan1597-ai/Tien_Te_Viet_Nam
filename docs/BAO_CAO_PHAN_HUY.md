@@ -1,6 +1,6 @@
 # BẢN THẢO BÁO CÁO – PHẦN CỦA HUY (H07)
 
-> **Lưu ý:** Tài liệu này bám sát phân công tại mục 7 của [WORKLOG.md](WORKLOG.md). Các phần cần số liệu thực nghiệm thật (`H01`, `H04`, `H05`) được đánh dấu `[CHỜ SỐ LIỆU THỰC NGHIỆM]` và chỉ điền sau khi chạy trên dataset thật.
+> **Lưu ý:** Tài liệu này bám sát phân công tại mục 7 của [WORKLOG.md](../WORKLOG.md). Các phần cần số liệu thực nghiệm thật (`H01`, `H04`, `H05`) được đánh dấu `[CHỜ SỐ LIỆU THỰC NGHIỆM]` và chỉ điền sau khi chạy trên dataset thật.
 
 ---
 

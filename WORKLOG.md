@@ -213,11 +213,11 @@ Tien_Te_Viet_Nam/
 ├── experiments/          # Cả hai
 ├── results/              # Cả hai
 ├── tests/                # Cả hai
-├── docs/
-│   └── WORKLOG.md
+├── docs/                 # Tài liệu và bản thảo báo cáo
 ├── requirements.txt
 ├── .gitignore
-└── README.md
+├── README.md
+└── WORKLOG.md
 ```
 
 Lưu ý: `.gitignore` hiện dự kiến bỏ qua `data/*`. Nếu muốn commit manifest/split/nhãn nhỏ, thêm ngoại lệ `!data/manifest.csv`, `!data/split.csv`, `!data/class_names.json` sau dòng đó; không commit ảnh dataset lớn.
