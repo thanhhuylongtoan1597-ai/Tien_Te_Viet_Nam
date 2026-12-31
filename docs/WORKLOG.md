@@ -20,24 +20,24 @@ Mỗi người có 8 task chính; mỗi task có mức công sức tương đố
 
 | ID | Người làm | Nhiệm vụ | Độ khó | Công sức | Trạng thái | PR / minh chứng |
 |---|---|---|---|---:|---|---|
-| H01 | Huy | Khảo sát, thu thập, gán nhãn, thống kê dataset | Trung bình | 3 | Chưa hoàn thành | — |
+| H01 | Huy | Khảo sát, thu thập, gán nhãn, thống kê dataset | Trung bình | 3 | Đang làm | `feature/h01-dataset` (`main` `684f866`): đã xong script `prepare_manifest.py`, `class_names.json`; chờ ảnh thật |
 | Q01 | Quân | Làm sạch, chia dữ liệu, kiểm tra rò rỉ và augmentation | Trung bình | 3 | Chưa hoàn thành | — |
-| H02 | Huy | Resize, chuẩn hóa, Gaussian, Median, cân bằng histogram | Khó | 5 | Chưa hoàn thành | — |
+| H02 | Huy | Resize, chuẩn hóa, Gaussian, Median, cân bằng histogram | Khó | 5 | Đang làm | `feature/h02-preprocessing` (`main` `684f866`): đã xong `src/preprocessing/`, `visualize_preprocessing.py`, pytest PASS; chờ ảnh thật xuất hình |
 | Q02 | Quân | Canny, Otsu, morphology, tách vùng tiền | Khó | 5 | Chưa hoàn thành | — |
-| H03 | Huy | CNN-A cơ sở và quy trình huấn luyện dùng chung | Khó | 5 | Chưa hoàn thành | — |
+| H03 | Huy | CNN-A cơ sở và quy trình huấn luyện dùng chung | Khó | 5 | Đang làm | `feature/h03-baseline-training` (`main` `684f866`): đã xong `CNNBaseline`, `CurrencyDataset`, `train_model`, smoke test PASS; chờ `split.csv` (`Q01`) để train thật |
 | Q03 | Quân | CNN-B cải tiến và tích hợp vào quy trình huấn luyện | Khó | 5 | Chưa hoàn thành | — |
 | H04 | Huy | Thực nghiệm so sánh tiền xử lý và phân tích lỗi | Khó | 4 | Chưa hoàn thành | — |
 | Q04 | Quân | Thực nghiệm so sánh kiến trúc và tổng hợp metrics | Khó | 4 | Chưa hoàn thành | — |
-| H05 | Huy | Đánh giá độ bền với ánh sáng và nhiễu | Trung bình | 3 | Chưa hoàn thành | — |
+| H05 | Huy | Đánh giá độ bền với ánh sáng và nhiễu | Trung bình | 3 | Đang làm | `feature/h05-robustness-lighting-noise` (`main` `684f866`): đã xong script sinh ảnh ánh sáng/nhiễu; chờ `split.csv` & model cuối |
 | Q05 | Quân | Đánh giá độ bền với góc xoay và độ mờ | Trung bình | 3 | Chưa hoàn thành | — |
-| H06 | Huy | Giao diện Streamlit và hiển thị ảnh trung gian | Trung bình | 3 | Chưa hoàn thành | — |
+| H06 | Huy | Giao diện Streamlit và hiển thị ảnh trung gian | Trung bình | 3 | Đang làm | `feature/h06-streamlit-ui` (`main` `684f866`): đã xong `app/app.py` (chế độ xem trước); chờ `src/inference.py` (`Q06`) |
 | Q06 | Quân | Module inference, tích hợp checkpoint và kiểm thử demo | Trung bình | 3 | Chưa hoàn thành | — |
-| H07 | Huy | Viết báo cáo phần Huy, hình/bảng và chú thích | Trung bình | 4 | Chưa hoàn thành | — |
+| H07 | Huy | Viết báo cáo phần Huy, hình/bảng và chú thích | Trung bình | 4 | Đang làm | `feature/h07-report-draft` (`main` `684f866`): đã xong bản thảo lý thuyết `docs/BAO_CAO_PHAN_HUY.md`; chờ số liệu thực nghiệm |
 | Q07 | Quân | Viết báo cáo phần Quân, tài liệu IEEE và thuật toán | Trung bình | 4 | Chưa hoàn thành | — |
 | H08 | Huy | Review, kiểm thử tích hợp, chuẩn bị vấn đáp | Trung bình | 3 | Chưa hoàn thành | — |
 | Q08 | Quân | Review, kiểm thử tái lập, chuẩn bị vấn đáp | Trung bình | 3 | Chưa hoàn thành | — |
 
-**Tiến độ:** Huy 0/8; Quân 0/8; tổng 0/16. Cập nhật thủ công sau khi nghiệm thu.
+**Tiến độ:** Huy 0/8 hoàn thành (6/8 đang làm – đã xong phần code nền & bản thảo); Quân 0/8; tổng 0/16. Cập nhật thủ công sau khi nghiệm thu.
 
 ## 3. Chi tiết nhiệm vụ và sản phẩm bàn giao
 
@@ -52,8 +52,8 @@ Mỗi người có 8 task chính; mỗi task có mức công sức tương đố
 - Bàn giao: `data/split.csv`, script chia dữ liệu và augmentation, seed, thống kê, ảnh minh họa. Huy kiểm tra chéo.
 
 ### H02 – Tiền xử lý (Huy)
-- [ ] Đọc ảnh, BGR→RGB, resize giữ tỉ lệ bằng padding; chốt kích thước cùng Quân; normalize tensor đúng một lần.
-- [ ] Cài Gaussian, Median, cân bằng histogram trên kênh sáng để giữ màu; giải thích kernel và tham số, lưu ảnh trước/sau.
+- [x] Đọc ảnh, BGR→RGB, resize giữ tỉ lệ bằng padding; chốt kích thước cùng Quân; normalize tensor đúng một lần.
+- [x] Cài Gaussian, Median, cân bằng histogram trên kênh sáng để giữ màu; giải thích kernel và tham số, chuẩn bị script `experiments/visualize_preprocessing.py` để lưu ảnh trước/sau khi có ảnh thật.
 - Bàn giao: `src/preprocessing/`, các biến thể xử lý, ảnh trung gian và mô tả thuật toán; không ép dùng bộ lọc làm mất đặc trưng.
 
 ### Q02 – Phân vùng (Quân)
@@ -62,8 +62,8 @@ Mỗi người có 8 task chính; mỗi task có mức công sức tương đố
 - Bàn giao: `src/segmentation/`, ảnh biên/mask/crop, ví dụ thành công và thất bại; phối hợp Huy thống nhất đầu vào/ra.
 
 ### H03 – CNN-A và training (Huy)
-- [ ] Xây dựng CNN cơ sở Conv–ReLU–Pool, lớp phân loại K lớp; sơ đồ, kích thước tensor, số tham số.
-- [ ] Viết quy trình train/validation dùng chung cho hai model, cấu hình epoch, batch size, optimizer, learning rate, seed; lưu checkpoint tốt nhất theo validation và log loss/accuracy.
+- [x] Xây dựng CNN cơ sở Conv–ReLU–Pool, lớp phân loại K lớp; sơ đồ, kích thước tensor, số tham số.
+- [ ] Viết quy trình train/validation dùng chung cho hai model, cấu hình epoch, batch size, optimizer, learning rate, seed; lưu checkpoint tốt nhất theo validation và log loss/accuracy. *(Đã xong code `src/training/`, smoke test PASS; chờ `split.csv` để train thực tế.)*
 - Bàn giao: `src/models/baseline.py`, `src/training/`, config, checkpoint và log; kiểm tra một batch và train thực tế.
 
 ### Q03 – CNN-B (Quân)
@@ -238,7 +238,7 @@ H03 bàn giao training chung sớm để Q03 tích hợp; Q02 bàn giao variant 
 
 | Ngày | Task | Người bàn giao | File/PR/commit | Cách chạy và kết quả | Người review | Trạng thái |
 |---|---|---|---|---|---|---|
-| — | — | — | — | — | — | Chưa hoàn thành |
+| 2026-12-31 | H01–H03, H05–H07 (nền tảng) | Huy | `main` (`684f866`): `src/config.py`, `src/preprocessing/`, `src/models/baseline.py`, `src/training/`, `experiments/`, `app/app.py`, `docs/BAO_CAO_PHAN_HUY.md`, `tests/` | `.\.venv\Scripts\python.exe -m pytest -v`: 3/3 PASS | Chờ Quân (`Q01`–`Q03`, `Q06`) | Đang làm |
 
 ## 12. Checklist trước khi nộp
 
