@@ -8,6 +8,10 @@ venv/
 
 data/*
 !data/.gitkeep
+!data/README.md
+!data/class_names.json
+!data/manifest.csv
+!data/split.csv
 
 *.pth
 *.pt
