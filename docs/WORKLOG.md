@@ -4,7 +4,7 @@
 **Nhóm:** Huy – Quân  
 **Repository:** [Tien_Te_Viet_Nam](https://github.com/thanhhuylongtoan1597-ai/Tien_Te_Viet_Nam)  
 **Phiên bản:** 2.0 – Kế hoạch phân công  
-**Hạn nộp:** Chưa thống nhất
+
 
 ## 1. Mục tiêu và phạm vi
 
