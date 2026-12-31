@@ -46,9 +46,21 @@ Sau đó thêm viền đệm (padding) đều hai phía để đưa về kích t
 
 ## 3. Bài toán và Dataset (Phần Huy: Nguồn, Nhãn, Thống kê)
 
-- **Số lớp dự kiến:** 6 mệnh giá polymer (`10000`, `20000`, `50000`, `100000`, `200000`, `500000`).
-- **Quy trình lập manifest (`H01`):** Quét ảnh hợp lệ bằng `experiments/prepare_manifest.py`, kiểm tra file hỏng, gán `class_id` và `group_id` để phục vụ chia tập không rò rỉ dữ liệu ở bước `Q01`.
-- **Thống kê dataset thật:** `[CHỜ SỐ LIỆU THỰC NGHIỆM – điền bảng phân bố lớp từ results/dataset_stats_h01.json và ảnh mẫu sau khi thu thập data/raw/]`
+- **Nguồn dữ liệu:** Lọc 6 mệnh giá polymer từ bộ dữ liệu công khai Kaggle *Vietnam Money CCCD Classification Dataset* (`archive.zip`, bỏ các lớp không thuộc phạm vi: `1000`, `2000`, `5000`, `cccd`).
+- **Định dạng & kích thước:** Toàn bộ `9.951/9.951` ảnh đều hợp lệ, định dạng `.jpg`, 3 kênh màu (RGB), độ phân giải `512–640 × 512–640` pixel.
+- **Quy trình lập manifest (`H01`):** Quét ảnh hợp lệ bằng `experiments/prepare_manifest.py`, kiểm tra file hỏng, gán `class_id` và `group_id` để phục vụ chia tập không rò rỉ dữ liệu ở bước `Q01`. Kết quả lưu tại `data/manifest.csv` và `results/dataset_stats_h01.json`.
+
+| Mệnh giá (VNĐ) | `class_id` | Số ảnh hợp lệ | Tỉ lệ (%) |
+|---|---:|---:|---:|
+| 10.000 | 0 | 1.714 | 17,22% |
+| 20.000 | 1 | 1.493 | 15,00% |
+| 50.000 | 2 | 1.386 | 13,93% |
+| 100.000 | 3 | 1.563 | 15,71% |
+| 200.000 | 4 | 2.157 | 21,68% |
+| 500.000 | 5 | 1.638 | 16,46% |
+| **Tổng cộng** | — | **9.951** | **100,00%** |
+
+- **Nhận xét dữ liệu:** Phân bố 6 lớp tương đối cân bằng (lớp ít nhất `50.000` có 1.386 ảnh, lớp nhiều nhất `200.000` có 2.157 ảnh, tỉ lệ max/min ≈ 1,56). Ảnh minh họa trước/sau cho 6 mệnh giá đã được xuất tại `results/h02_preprocessing_samples/`.
 
 ---
 

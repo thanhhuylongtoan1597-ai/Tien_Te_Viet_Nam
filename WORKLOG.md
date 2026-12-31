@@ -20,9 +20,9 @@ Mỗi người có 8 task chính; mỗi task có mức công sức tương đố
 
 | ID | Người làm | Nhiệm vụ | Độ khó | Công sức | Trạng thái | PR / minh chứng |
 |---|---|---|---|---:|---|---|
-| H01 | Huy | Khảo sát, thu thập, gán nhãn, thống kê dataset | Trung bình | 3 | Đang làm | `feature/h01-dataset` (`main` `684f866`): đã xong script `prepare_manifest.py`, `class_names.json`; chờ ảnh thật |
+| H01 | Huy | Khảo sát, thu thập, gán nhãn, thống kê dataset | Trung bình | 3 | Chờ review | `data/manifest.csv` (`9.951/9.951` ảnh `.jpg` RGB hợp lệ, 6 lớp polymer), `results/dataset_stats_h01.json`; chờ Quân xác nhận nhãn |
 | Q01 | Quân | Làm sạch, chia dữ liệu, kiểm tra rò rỉ và augmentation | Trung bình | 3 | Chưa hoàn thành | — |
-| H02 | Huy | Resize, chuẩn hóa, Gaussian, Median, cân bằng histogram | Khó | 5 | Đang làm | `feature/h02-preprocessing` (`main` `684f866`): đã xong `src/preprocessing/`, `visualize_preprocessing.py`, pytest PASS; chờ ảnh thật xuất hình |
+| H02 | Huy | Resize, chuẩn hóa, Gaussian, Median, cân bằng histogram | Khó | 5 | Chờ review | `src/preprocessing/`, `experiments/visualize_preprocessing.py`, 6 ảnh mẫu `results/h02_preprocessing_samples/`, pytest PASS |
 | Q02 | Quân | Canny, Otsu, morphology, tách vùng tiền | Khó | 5 | Chưa hoàn thành | — |
 | H03 | Huy | CNN-A cơ sở và quy trình huấn luyện dùng chung | Khó | 5 | Đang làm | `feature/h03-baseline-training` (`main` `684f866`): đã xong `CNNBaseline`, `CurrencyDataset`, `train_model`, smoke test PASS; chờ `split.csv` (`Q01`) để train thật |
 | Q03 | Quân | CNN-B cải tiến và tích hợp vào quy trình huấn luyện | Khó | 5 | Chưa hoàn thành | — |
@@ -42,8 +42,8 @@ Mỗi người có 8 task chính; mỗi task có mức công sức tương đố
 ## 3. Chi tiết nhiệm vụ và sản phẩm bàn giao
 
 ### H01 – Dataset (Huy)
-- [ ] Khảo sát nguồn dữ liệu thật, quyền sử dụng, số lớp, định dạng, kích thước, kênh màu, điều kiện chụp; ghi quy trình tự thu thập nếu có.
-- [ ] Gán nhãn, thống kê phân bố lớp, ảnh mẫu, hạn chế dữ liệu (mất cân bằng, nền, ánh sáng, mặt trước/sau).
+- [x] Khảo sát nguồn dữ liệu thật, quyền sử dụng, số lớp, định dạng, kích thước, kênh màu, điều kiện chụp; ghi quy trình tự thu thập nếu có. *(Nguồn: Kaggle `Vietnam Money CCCD Classification Dataset`, lọc 6 lớp polymer: 9.951 ảnh `.jpg` RGB, `512–640 × 512–640`.)*
+- [x] Gán nhãn, thống kê phân bố lớp, ảnh mẫu, hạn chế dữ liệu (mất cân bằng, nền, ánh sáng, mặt trước/sau).
 - Bàn giao: `data/manifest.csv`, `data/class_names.json`, mô tả nguồn và ảnh mẫu; Quân xác nhận nhãn và số lớp.
 
 ### Q01 – Chuẩn bị dataset (Quân)
@@ -239,6 +239,7 @@ H03 bàn giao training chung sớm để Q03 tích hợp; Q02 bàn giao variant 
 | Ngày | Task | Người bàn giao | File/PR/commit | Cách chạy và kết quả | Người review | Trạng thái |
 |---|---|---|---|---|---|---|
 | 2026-12-31 | H01–H03, H05–H07 (nền tảng) | Huy | `main` (`684f866`): `src/config.py`, `src/preprocessing/`, `src/models/baseline.py`, `src/training/`, `experiments/`, `app/app.py`, `docs/BAO_CAO_PHAN_HUY.md`, `tests/` | `.\.venv\Scripts\python.exe -m pytest -v`: 3/3 PASS | Chờ Quân (`Q01`–`Q03`, `Q06`) | Đang làm |
+| 2026-12-31 | H01 & H02 (dữ liệu & ảnh mẫu thật) | Huy | `data/manifest.csv`, `results/dataset_stats_h01.json`, `results/h02_preprocessing_samples/`, `docs/BAO_CAO_PHAN_HUY.md` | `prepare_manifest.py`: 9.951/9.951 ảnh hợp lệ (6 lớp polymer); xuất 6 ảnh so sánh trước/sau | Chờ Quân xác nhận nhãn (`Q01`) | Chờ review |
 
 ## 12. Checklist trước khi nộp
 
